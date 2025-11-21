@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>贪吃蛇游戏 - 游戏中</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="game-page-container">
+      <div class="game-header">
+        <div class="header-left">
+          <button id="back-btn" class="btn btn-back">← 返回首页</button>
+        </div>
+        <h1>🐍 贪吃蛇游戏</h1>
+        <div class="header-right">
+          <button id="sound-toggle" class="btn btn-sound-small">🔊</button>
+        </div>
+      </div>
+
+      <div class="score-board">
+        <div class="score-item">
+          <span class="label">当前分数</span>
+          <span id="current-score" class="score-value">0</span>
+        </div>
+        <div class="score-item">
+          <span class="label">最高分</span>
+          <span id="high-score" class="score-value">0</span>
+        </div>
+        <div class="score-item difficulty-display">
+          <span class="label">难度</span>
+          <span id="difficulty-display" class="difficulty-value">中等</span>
+        </div>
+      </div>
+
+      <div class="game-canvas-wrapper">
+        <canvas id="game-canvas" width="400" height="400"></canvas>
+
+        <div id="game-over-screen" class="game-over-screen hidden">
+          <div class="game-over-content">
+            <h2>游戏结束！</h2>
+            <p class="final-score">最终得分：<span id="final-score">0</span></p>
+            <div class="game-over-buttons">
+              <button id="restart-btn" class="btn btn-primary">再玩一次</button>
+              <button id="back-to-home-btn" class="btn btn-secondary">
+                返回首页
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <button id="pause-btn" class="btn btn-warning" disabled>
+          暂停游戏
+        </button>
+      </div>
+
+      <div class="mobile-controls">
+        <div class="control-pad">
+          <button class="control-btn control-up" data-direction="up">↑</button>
+          <div class="control-middle">
+            <button class="control-btn control-left" data-direction="left">
+              ←
+            </button>
+            <div class="control-center"></div>
+            <button class="control-btn control-right" data-direction="right">
+              →
+            </button>
+          </div>
+          <button class="control-btn control-down" data-direction="down">
+            ↓
+          </button>
+        </div>
+      </div>
+
+      <div class="game-tips">
+        <p>💡 提示：使用键盘方向键或触摸滑动控制蛇的移动</p>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

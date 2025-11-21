@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>贪吃蛇游戏 - 欢迎</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="welcome-container">
+      <div class="welcome-card">
+        <div class="welcome-header">
+          <h1>🐍 贪吃蛇</h1>
+          <p class="subtitle">经典怀旧，趣味无穷</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-icon">⌨️</span>
+            <h3>键盘控制</h3>
+            <p>使用方向键 ↑ ↓ ← → 控制蛇的移动方向</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📱</span>
+            <h3>触屏支持</h3>
+            <p>在移动设备上滑动屏幕即可控制方向</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🍎</span>
+            <h3>吃食物得分</h3>
+            <p>每吃一个食物得10分，蛇身变长一节</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🏆</span>
+            <h3>挑战高分</h3>
+            <p>最高分会自动保存，挑战你的极限</p>
+          </div>
+        </div>
+
+        <div class="game-settings">
+          <h2>游戏设置</h2>
+
+          <div class="setting-item">
+            <label for="difficulty">选择难度：</label>
+            <select id="difficulty" class="select-box">
+              <option value="easy">🐢 简单 - 慢速悠闲</option>
+              <option value="medium" selected>🚶 中等 - 适中节奏</option>
+              <option value="hard">🏃 困难 - 快速挑战</option>
+              <option value="expert">🚀 专家 - 极速狂飙</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <label>音效设置：</label>
+            <button id="sound-toggle" class="btn btn-sound">🔊 音效开启</button>
+          </div>
+        </div>
+
+        <div class="start-section">
+          <button id="start-game-btn" class="btn btn-start">
+            <span class="btn-text">开始游戏</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <p class="tip-text">准备好了吗？点击开始按钮进入游戏！</p>
+        </div>
+
+        <div class="high-score-display">
+          <span class="label">历史最高分：</span>
+          <span id="high-score-display" class="score-value">0</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 加载最高分
+      const savedHighScore = localStorage.getItem("snakeHighScore");
+      if (savedHighScore) {
+        document.getElementById("high-score-display").textContent =
+          savedHighScore;
+      }
+
+      // 音效状态
+      let soundEnabled = localStorage.getItem("snakeSoundEnabled") !== "false";
+      const soundToggle = document.getElementById("sound-toggle");
+
+      function updateSoundButton() {
+        soundToggle.textContent = soundEnabled ? "🔊 音效开启" : "🔇 音效关闭";
+        soundToggle.className = soundEnabled
+          ? "btn btn-sound"
+          : "btn btn-sound-off";
+      }
+
+      updateSoundButton();
+
+      soundToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem("snakeSoundEnabled", soundEnabled);
+        updateSoundButton();
+      });
+
+      // 开始游戏
+      document
+        .getElementById("start-game-btn")
+        .addEventListener("click", () => {
+          const difficulty = document.getElementById("difficulty").value;
+          localStorage.setItem("snakeDifficulty", difficulty);
+          localStorage.setItem("snakeSoundEnabled", soundEnabled);
+          window.location.href = "game.html";
+        });
+
+      // 回车键开始游戏
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          document.getElementById("start-game-btn").click();
+        }
+      });
+    </script>
+  </body>
+</html>
