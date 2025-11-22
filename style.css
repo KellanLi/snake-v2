@@ -532,10 +532,10 @@ body {
     font-size: 1.3em;
   }
 
-  .score-board {
+  /* .score-board {
     flex-direction: column;
     gap: 10px;
-  }
+  } */
 
   #game-canvas {
     width: 100%;
